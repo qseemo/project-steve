@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "emulators": [
+    {
+      "id": "azahar", "name": "Azahar", "systems": ["3ds"],
+      "url": "https://azahar-emu.org/", "github": "azahar-emu/azahar",
+      "exe": ["azahar.exe", "azahar-qt.exe", "azahar"],
+      "flatpak": "org.azahar_emu.Azahar",
+      "path_names": ["azahar", "azahar-qt", "lime3ds", "citra-qt", "citra"]
+    },
+    {
+      "id": "melonds", "name": "melonDS", "systems": ["nds"],
+      "url": "https://melonds.kuribo64.net/", "github": "melonDS-emu/melonDS",
+      "exe": ["melonDS.exe", "melonDS"],
+      "flatpak": "net.kuribo64.melonDS",
+      "path_names": ["melonDS", "melonds"]
+    },
+    {
+      "id": "mgba", "name": "mGBA", "systems": ["gb", "gbc", "gba"],
+      "url": "https://mgba.io/", "github": "mgba-emu/mgba",
+      "exe": ["mGBA.exe", "mgba-qt", "mGBA"],
+      "flatpak": "io.mgba.mGBA",
+      "path_names": ["mgba-qt", "mgba", "mGBA"]
+    },
+    {
+      "id": "mesen", "name": "Mesen", "systems": ["nes", "snes"],
+      "url": "https://www.mesen.ca/", "github": "SourMesen/Mesen2",
+      "exe": ["Mesen.exe", "Mesen"],
+      "flatpak": "",
+      "path_names": ["mesen", "Mesen"],
+      "note": "Su Windows serve .NET 8 (Desktop Runtime)."
+    },
+    {
+      "id": "rmg", "name": "Rosalie's Mupen GUI", "systems": ["n64"],
+      "url": "https://github.com/Rosalie241/RMG", "github": "Rosalie241/RMG",
+      "exe": ["RMG.exe", "RMG"],
+      "flatpak": "com.github.Rosalie241.RMG",
+      "path_names": ["RMG", "rmg"]
+    },
+    {
+      "id": "cemu", "name": "Cemu", "systems": ["wiiu"],
+      "url": "https://cemu.info/", "github": "cemu-project/Cemu",
+      "exe": ["Cemu.exe", "Cemu", "cemu"],
+      "flatpak": "info.cemu.Cemu",
+      "path_names": ["cemu", "Cemu"]
+    },
+    {
+      "id": "dolphin", "name": "Dolphin", "systems": ["gc", "wii"],
+      "url": "https://dolphin-emu.org/download/", "github": "",
+      "exe": ["Dolphin.exe", "dolphin-emu"],
+      "flatpak": "org.DolphinEmu.dolphin-emu",
+      "path_names": ["dolphin-emu"],
+      "note": "Dolphin non pubblica i programmi su GitHub: scaricalo dal sito."
+    },
+    {
+      "id": "mednafen", "name": "Mednafen", "systems": ["vb"],
+      "url": "https://mednafen.github.io/", "github": "",
+      "exe": ["mednafen.exe", "mednafen"],
+      "flatpak": "com.github.AmatCoder.mednaffe",
+      "path_names": ["mednafen"]
+    }
+  ],
+  "batocera_systems": {
+    "nes": "nes", "snes": "snes", "gb": "gb", "gbc": "gbc", "gba": "gba", "vb": "virtualboy",
+    "n64": "n64", "nds": "nds", "3ds": "3ds", "gc": "gamecube", "wii": "wii", "wiiu": "wiiu"
+  }
+}

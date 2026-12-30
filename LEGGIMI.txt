@@ -1,0 +1,84 @@
+Project STEVE 0.3.0
+===================
+
+Il launcher per i giochi Nintendo: recomp e port nativi quando esistono, emulatori per il resto.
+
+AVVIO
+  Windows: STEVE.exe          Linux: STEVE.x86_64 (rendilo eseguibile: chmod +x STEVE.x86_64)
+  Batocera: vedi "SU BATOCERA" qui sotto.      Android: vedi "SU ANDROID" qui sotto.
+  Windows può dire che non conosce il programma (non è firmato): Ulteriori informazioni > Esegui comunque.
+
+PRIMA VOLTA
+  1. "Aggiungi una cartella..." e scegli la cartella delle tue ROM (cerca anche nelle sottocartelle).
+  2. Impostazioni > Emulatori:
+       - "Trova quelli installati": STEVE cerca da solo gli emulatori che hai già (anche Flatpak su Linux).
+       - "Scarica quelli che mancano", o "Scarica" su una riga: prende l'ultima versione ufficiale dalla
+         pagina GitHub dell'emulatore (Azahar, melonDS, mGBA, Mesen, Rosalie's Mupen GUI, Cemu) e la
+         installa nella cartella di STEVE. Dolphin e Mednafen non sono su GitHub: "Sito" apre la pagina.
+         Mesen su Windows vuole .NET 8 installato.
+       - Oppure "Sfoglia..." per scegliere tu il programma.
+  3. Impostazioni > Recomp e port nativi: scegli il programma dei recomp che hai installato
+     (per MH4U: MH4U.exe o MH4U-mod.exe di 4u-native, oppure MH4UHeavenfallPC.exe).
+  4. In Libreria scegli un gioco, "Avvio con" per scegliere recomp o emulatore, poi Gioca.
+
+SALVATAGGI (nella pagina del gioco)
+  STEVE trova dove sono i salvataggi per il modo di avvio scelto: 3DS su Azahar/Lime3DS/Citra (anche le
+  guild card e gli altri dati extra), MH4U su 4u-native e Heavenfall (anche con save_folder.txt), file
+  .sav/.srm accanto alla ROM (DS, GBA, GB, NES, SNES, N64), Wii su Dolphin.
+  "Backup" fa una copia con la data; "Ripristina" rimette l'ultima, dopo aver messo in un altro backup
+  quello che c'è adesso (quindi non perdi niente).
+
+MOD (nella pagina del gioco)
+  "Apri la cartella delle mod" apre la cartella di quel gioco: metti ogni mod in una sua cartella
+  (per il 3DS dentro ci vanno romfs/ ed exefs/, come per Azahar). Poi spunta le mod da attivare:
+  all'avvio STEVE le mette nella cartella mod dell'emulatore (3DS: load/mods/<ID> di Azahar;
+  GameCube/Wii: le texture di Dolphin). Se lì c'è già una mod messa da te a mano, STEVE non la tocca.
+  I recomp (4u-native, Heavenfall) hanno le loro mod: si gestiscono dal loro programma.
+
+SU BATOCERA
+  1. Copia STEVE.x86_64 e installa-steve.sh nella stessa cartella sul portatile (chiavetta o rete).
+  2. Via SSH: bash /percorso/installa-steve.sh
+  3. EmulationStation: START > Impostazioni giochi > Aggiorna liste giochi. STEVE è in PORTS.
+  Parte a schermo intero, trova da solo le ROM in /userdata/roms e avvia i giochi con gli emulatori
+  di Batocera (passandogli i controller collegati). "Esci" torna a EmulationStation.
+
+SU ANDROID (STEVE.apk, telefoni a 64 bit)
+  1. Apri STEVE.apk sul telefono e installalo (Android chiede di permettere le app da questa fonte).
+  2. Apri STEVE e dai il permesso "Accesso a tutti i file": serve per leggere le ROM.
+  3. Metti le ROM nella cartella ROMs della memoria del telefono, una sottocartella per console:
+     ROMs/3ds, ROMs/nds, ROMs/gba, ROMs/n64, ROMs/gc, ROMs/wii ... (come per ES-DE). STEVE la usa da solo.
+  4. Installa gli emulatori: in un gioco, se l'emulatore manca, il tasto diventa "Scarica <emulatore>".
+     Quelli che STEVE sa avviare: Azahar (3DS), melonDS e DraStic (DS), Pizza Boy e My Boy! (GBA/GB),
+     M64Plus FZ (N64), Dolphin (GameCube/Wii), Cemu (Wii U), Kenji-NX ed Eden (Switch), RetroArch (quasi tutto).
+  5. IMPORTANTE, una volta per emulatore: aprilo e dagli l'accesso alla cartella della console
+     (per Azahar: ROMs/3ds). Senza questo l'emulatore si apre ma non riesce a leggere il gioco.
+  6. In STEVE scegli il gioco, "Avvio con" per l'emulatore, Gioca. Il tasto Indietro del telefono torna alla libreria.
+  Su Android salvataggi e mod li gestisce l'emulatore; i recomp per PC (4u-native, Heavenfall) non ci sono.
+  Il modo di avviare ogni emulatore viene dalle regole di ES-DE (il frontend per Android).
+
+SU iPHONE / iPAD (STEVE.ipa)
+  L'app la compila GitHub (vedi il repository project-steve): l'ultima è sempre in
+  Releases > STEVE.ipa. Non è firmata: la installi con AltStore, SideStore o Sideloadly, che la firmano
+  con il tuo Apple ID gratuito (va rinnovata ogni 7 giorni; AltStore e SideStore lo fanno da soli).
+  La prima installazione richiede un computer.
+  1. Metti le ROM nell'app File: Sul mio iPhone > STEVE > ROMs (anche in sottocartelle).
+  2. Emulatori: Delta (NES, SNES, N64, GB, GBA, DS) si apre direttamente sul gioco, se il gioco è anche
+     nella libreria di Delta (in Delta: + > File > scegli le ROM nella cartella di STEVE).
+     Manic EMU (anche 3DS, GameCube, Wii) si apre e il gioco lo scegli lì. Folium va aperto a mano.
+     iOS non lascia che un'app passi un gioco a un'altra: per questo non si può fare di più.
+  3. In STEVE scegli il gioco, "Avvio con" per l'emulatore, Gioca.
+
+COPERTINE
+  Da libretro-thumbnails, cercate con il nome del file. Se il nome esatto non c'è, STEVE legge l'elenco
+  delle copertine della console e prende quella con lo stesso titolo e la stessa regione.
+
+CONTROLLER E TASTIERA
+  Frecce / levetta / croce per muoversi, A o Invio per scegliere, B o Esc per tornare indietro,
+  F11 schermo intero. Per avviarlo in "modalità TV" (schermo intero, tasto Esci): STEVE.exe -- --tv
+
+DOVE TIENE LE SUE COSE (impostazioni, copertine, backup, mod, emulatori scaricati)
+  Windows: %APPDATA%\ProjectSTEVE      Linux / Batocera: ~/.local/share/ProjectSTEVE
+  Android: dentro l'app (si cancella disinstallandola)
+
+STEVE non contiene giochi, BIOS, firmware o chiavi: usa le copie dei tuoi giochi.
+Crediti: i recomp, i port e gli emulatori appartengono ai loro autori, indicati con il link al progetto.

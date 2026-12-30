@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "recomps": [
+    {
+      "id": "4u-native",
+      "name": "4u-native",
+      "type": "recomp",
+      "author": "khorne-hub",
+      "url": "https://github.com/khorne-hub/4u-native",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "requires": "La tua copia di MH4U (.3ds) e l'aggiornamento 1.1 (.cia), decriptati. Il codice del gioco si costruisce sul tuo PC al primo avvio.",
+      "args": [],
+      "match": [
+        {
+          "system": "3ds",
+          "id": "0004000000126100"
+        },
+        {
+          "system": "3ds",
+          "id": "0004000000126300"
+        }
+      ],
+      "saves": {
+        "layout": "3ds-sdmc",
+        "appdata": "MH4U"
+      }
+    },
+    {
+      "id": "heavenfall-pc",
+      "name": "MH4U Heavenfall PC",
+      "type": "recomp + mod",
+      "author": "popzol (versione modificata di 4u-native di khorne-hub)",
+      "url": "https://github.com/popzol/Heavenfall-Ports-recomp",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "requires": "La tua copia di MH4U (.3ds) e l'aggiornamento 1.1 (.cia), decriptati. Si installa con Heavenfall Beta Installer.",
+      "args": [],
+      "match": [
+        {
+          "system": "3ds",
+          "id": "0004000000126100"
+        },
+        {
+          "system": "3ds",
+          "id": "0004000000126300"
+        }
+      ],
+      "saves": {
+        "layout": "3ds-sdmc",
+        "appdata": "MH4UHeavenfallPC"
+      }
+    },
+    {
+      "id": "mhgu-recomp",
+      "name": "MHGU Recomp",
+      "type": "recomp",
+      "author": "morerokk",
+      "url": "https://github.com/morerokk/MHGURecomp",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": "exefs e romfs estratti dalla tua copia di MHGU per Switch.",
+      "args": [],
+      "match": [
+        {
+          "system": "switch",
+          "id": "0100770008DD8000"
+        },
+        {
+          "system": "switch",
+          "name": "monster hunter generations ultimate"
+        }
+      ]
+    },
+    {
+      "id": "zelda64recomp",
+      "name": "Zelda64Recomp (Majora's Mask)",
+      "type": "recomp",
+      "author": "Zelda64Recomp",
+      "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+      "platforms": [
+        "windows",
+        "linux",
+        "mac"
+      ],
+      "requires": "La ROM americana (US) di Majora's Mask per N64, in formato .z64. Te la chiede al primo avvio.",
+      "args": [],
+      "match": [
+        {
+          "system": "n64",
+          "id": "NZSE"
+        }
+      ]
+    },
+    {
+      "id": "2ship2harkinian",
+      "name": "2 Ship 2 Harkinian (Majora's Mask)",
+      "type": "port (decomp)",
+      "author": "HarbourMasters",
+      "url": "https://github.com/HarbourMasters/2ship2harkinian",
+      "platforms": [
+        "windows",
+        "linux",
+        "mac"
+      ],
+      "requires": "La tua ROM di Majora's Mask in una delle versioni supportate (vedi la pagina del progetto).",
+      "args": [],
+      "match": [
+        {
+          "system": "n64",
+          "id": "NZSE"
+        }
+      ]
+    },
+    {
+      "id": "shipwright",
+      "name": "Ship of Harkinian (Ocarina of Time)",
+      "type": "port (decomp)",
+      "author": "HarbourMasters",
+      "url": "https://github.com/HarbourMasters/Shipwright",
+      "platforms": [
+        "windows",
+        "linux",
+        "mac"
+      ],
+      "requires": "La tua ROM di Ocarina of Time in una delle versioni supportate (vedi la pagina del progetto).",
+      "args": [],
+      "match": [
+        {
+          "system": "n64",
+          "id": "NZLE"
+        },
+        {
+          "system": "n64",
+          "id": "NZLP"
+        },
+        {
+          "system": "n64",
+          "id": "CZLE"
+        }
+      ]
+    },
+    {
+      "id": "starship",
+      "name": "Starship (Star Fox 64)",
+      "type": "port (decomp)",
+      "author": "HarbourMasters",
+      "url": "https://github.com/HarbourMasters/Starship",
+      "platforms": [
+        "windows",
+        "linux",
+        "mac"
+      ],
+      "requires": "La tua ROM di Star Fox 64 in una delle versioni supportate (vedi la pagina del progetto).",
+      "args": [],
+      "match": [
+        {
+          "system": "n64",
+          "id": "NFXE"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+# Builds STEVE for iPhone on GitHub's Mac servers and publishes STEVE.ipa (not signed:
+# AltStore, SideStore or Sideloadly sign it with your Apple ID when they install it).
+# The last build is always at: https://github.com/<you>/<repo>/releases/latest/download/STEVE.ipa
+name: iPhone
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  xcode:
+    name: Progetto Xcode (Godot)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot 4.6.1 e i suoi template
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/4.6.1-stable
+          wget -q $base/Godot_v4.6.1-stable_linux.x86_64.zip
+          unzip -q Godot_v4.6.1-stable_linux.x86_64.zip
+          wget -q $base/Godot_v4.6.1-stable_export_templates.tpz
+          unzip -q Godot_v4.6.1-stable_export_templates.tpz -d tpl
+          mkdir -p ~/.local/share/godot/export_templates/4.6.1.stable
+          mv tpl/templates/* ~/.local/share/godot/export_templates/4.6.1.stable/
+      - name: Esporta per iPhone
+        run: |
+          G=./Godot_v4.6.1-stable_linux.x86_64
+          $G --headless --path . --import || true
+          mkdir -p out/ios
+          $G --headless --path . --export-release "iOS" out/ios/STEVE.ipa
+          test -d out/ios/STEVE.xcodeproj
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xcode
+          path: out/ios
+          retention-days: 2
+
+  ipa:
+    name: Compila STEVE.ipa (Mac)
+    needs: xcode
+    runs-on: macos-15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: xcode
+          path: ios
+      - name: xcodebuild senza firma
+        working-directory: ios
+        run: |
+          xcodebuild -project STEVE.xcodeproj -target STEVE -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build | tail -40
+          app=$(find build -name "STEVE.app" -type d | head -1)
+          echo "app: $app"
+          mkdir -p Payload
+          cp -R "$app" Payload/
+          zip -qry STEVE.ipa Payload
+          ls -la STEVE.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: STEVE-ipa
+          path: ios/STEVE.ipa
+      - name: Pubblica STEVE.ipa
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-${{ github.run_number }}
+          name: STEVE per iPhone (build ${{ github.run_number }})
+          body: "STEVE.ipa non firmata: installala con AltStore, SideStore o Sideloadly."
+          files: ios/STEVE.ipa
+          make_latest: true

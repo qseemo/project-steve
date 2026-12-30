@@ -1,0 +1,3 @@
+steve.keystore è la chiave con cui è firmata STEVE.apk (alias "steve", password "steve-release").
+Serve per firmare le prossime versioni: Android aggiorna l'app solo se la chiave è la stessa.
+Tienila per te e non pubblicarla.
