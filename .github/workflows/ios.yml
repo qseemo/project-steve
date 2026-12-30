@@ -43,6 +43,7 @@ jobs:
     name: Compila STEVE.ipa (Mac)
     needs: xcode
     runs-on: macos-15
+    timeout-minutes: 90
     steps:
       - uses: actions/download-artifact@v4
         with:
